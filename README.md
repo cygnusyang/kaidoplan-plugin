@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+Website: [kaidoplan.cygnusyang.top](https://kaidoplan.cygnusyang.top/) · Host setup: [MCP clients](https://kaidoplan.cygnusyang.top/features/mcp-clients.html) · [Project plan MCP server](https://kaidoplan.cygnusyang.top/qa/mcp-server-for-project-plan.html)
+
 KaidoPlan packages a standard Agent Skill and a stdio MCP server definition. The package lives in `claude-code/` so existing Claude Code installs keep working.
 
 ## Install
