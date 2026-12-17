@@ -16,7 +16,7 @@ brew install cygnusyang/kaidoplan/kaidoplan-cli
 
 | 宿主 | 安装方式 |
 |---|---|
-| Claude Code | 运行 `claude --plugin-dir /绝对路径/kaidoplan-plugin/claude-code`。参见 [Claude Code 命令和完成钩子](claude-code/README.zh-CN.md)。 |
+| Claude Code | 从本仓插件市场安装：`/plugin install kaidoplan --marketplace cygnusyang/kaidoplan-plugin`。本地开发运行 `claude --plugin-dir /绝对路径/kaidoplan-plugin/claude-code`。参见 [Claude Code 命令和完成钩子](claude-code/README.zh-CN.md)。 |
 | Codex | 在仓库根目录运行 `codex plugin marketplace add .` 注册[本地市场](.agents/plugins/marketplace.json)，再运行 `codex plugin add kaidoplan@kaidoplan-local`。个人市场可将同一条目的 `source.path` 改为插件包绝对路径。[Codex 打包文档](https://developers.openai.com/plugins/build/plugins) |
 | Cursor | 通过插件市场安装[标准插件包](claude-code/plugin.json)，或按下文分别安装 Skill 和 MCP。[Cursor 插件文档](https://cursor.com/docs/reference/plugins) |
 | VS Code / GitHub Copilot | 通过 Agent Plugin 安装标准插件包，或按下文分别安装 Skill 和 MCP。[VS Code 插件文档](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference) |

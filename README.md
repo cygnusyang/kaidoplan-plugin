@@ -18,7 +18,7 @@ Builds from the main KaidoPlan source checkout can also supply the binaries. Run
 
 | Host | Installation |
 |---|---|
-| Claude Code | Run `claude --plugin-dir /absolute/path/to/kaidoplan-plugin/claude-code`. See the [Claude Code commands and completion hook](claude-code/README.md). |
+| Claude Code | Install from this repository's marketplace: `/plugin install kaidoplan --marketplace cygnusyang/kaidoplan-plugin`. For local development run `claude --plugin-dir /absolute/path/to/kaidoplan-plugin/claude-code`. See the [Claude Code commands and completion hook](claude-code/README.md). |
 | Codex | From this checkout run `codex plugin marketplace add .` to register its [local marketplace](.agents/plugins/marketplace.json), then install `kaidoplan@kaidoplan-local` with `codex plugin add kaidoplan@kaidoplan-local`. For a personal marketplace, point the same entry's `source.path` at the absolute package path. [Codex packaging docs](https://developers.openai.com/plugins/build/plugins) |
 | Cursor | Import the [portable plugin](claude-code/plugin.json) through your plugin marketplace, or use the Skill + MCP setup below. [Cursor plugin docs](https://cursor.com/docs/reference/plugins) |
 | VS Code / GitHub Copilot | Install the portable package using the host's agent plugin support, or use the Skill + MCP setup below. [VS Code plugin docs](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference) |

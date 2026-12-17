@@ -4,6 +4,14 @@
 
 Plug KaidoPlan's planning capability into Claude Code: slash commands drive WBS breakdown, scheduling, violation review and status write-back, over the MCP tools underneath (same contract as ADR-005).
 
+## Install from the plugin marketplace
+
+```
+/plugin install kaidoplan --marketplace cygnusyang/kaidoplan-plugin
+```
+
+Or load the folder directly for local development: `claude --plugin-dir /absolute/path/to/kaidoplan-plugin/claude-code`.
+
 ## Prerequisites
 
 Either install the binaries (recommended — puts `kaidoplan` and `kaidoplan-mcp` on your `PATH`):

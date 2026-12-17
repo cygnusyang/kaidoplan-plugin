@@ -1,0 +1,16 @@
+{
+  "name": "kaidoplan",
+  "description": "KaidoPlan Agent Skill and stdio MCP server for Claude Code.",
+  "owner": {
+    "name": "cygnusyang",
+    "url": "https://github.com/cygnusyang"
+  },
+  "plugins": [
+    {
+      "name": "kaidoplan",
+      "source": "./claude-code",
+      "description": "KaidoPlan project planning: read requirements, build a WBS, schedule it, review the critical path and violations, write task status back.",
+      "category": "productivity"
+    }
+  ]
+}

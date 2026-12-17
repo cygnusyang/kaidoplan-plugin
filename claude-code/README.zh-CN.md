@@ -5,6 +5,14 @@
 把 KaidoPlan 的计划能力接入 Claude Code：斜杠命令驱动 WBS、排期、违例查看与状态回写，
 底层经 MCP 工具（ADR-005 契约同源）。
 
+## 从插件市场安装
+
+```
+/plugin install kaidoplan --marketplace cygnusyang/kaidoplan-plugin
+```
+
+本地开发也可以直接加载目录：`claude --plugin-dir /绝对路径/kaidoplan-plugin/claude-code`。
+
 ## 前置条件
 
 二选一。装二进制（推荐，一条命令把 `kaidoplan` 与 `kaidoplan-mcp` 放到 `PATH`）：
