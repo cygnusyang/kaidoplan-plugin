@@ -11,7 +11,7 @@ KaidoPlan packages a standard Agent Skill and a stdio MCP server definition. The
 Install KaidoPlan Pro on a supported machine. The macOS Homebrew package provides both `kaidoplan` and `kaidoplan-mcp`. Make sure the host process can find the binaries on its PATH.
 
 ```sh
-brew install cygnusyang/kaidoplan/kaidoplan-cli
+brew install --cask cygnusyang/kaido/kaidoplan
 ```
 
 Builds from the main KaidoPlan source checkout can also supply the binaries. Run `swift build -c release` there and use the absolute paths to `.build/release/KaidoPlanCLI` and `.build/release/KaidoPlanMCP`. For Claude Code, the launchers honor `KAIDOPLAN_CLI_BIN` and `KAIDOPLAN_MCP_BIN`.
@@ -109,7 +109,7 @@ Connect leaves only, in the form `predecessorID:type[:lag]`:
 |---|---|---|
 | `command not found` / KaidoPlanMCP not found | Not built, or the path is wrong | `swift build -c release`, and use absolute paths in the config |
 | MCP connected but tools say "no project open" | Tools do not read environment variables; they need an explicit path | Call `project_open` first, or hard-code the path in the rules file |
-| `kaidoplan-mcp: KaidoPlanMCP not found` | Neither a build in the checkout nor `kaidoplan-mcp` on `PATH` | `brew install cygnusyang/kaidoplan/kaidoplan-cli`, build, or set `KAIDOPLAN_MCP_BIN` |
+| `kaidoplan-mcp: KaidoPlanMCP not found` | Neither a build in the checkout nor `kaidoplan-mcp` on `PATH` | `brew install --cask cygnusyang/kaido/kaidoplan`, build, or set `KAIDOPLAN_MCP_BIN` |
 | A Claude Code task completed but nothing was written back | Title not unique / `KAIDOPLAN_PROJECT` missing / CLI not found | Read the `kaidoplan-hook:` lines on stderr; set `KAIDOPLAN_CLI_BIN` |
 | App and AI editing the same `.kaido` | No automatic merge | The app offers to reload; close the app during write-back |
 | Scheduled dates off by one day | Output is UTC, the app shows local time | Trust the app or the local dates in `--json` |
