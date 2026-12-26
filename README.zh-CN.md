@@ -6,10 +6,10 @@ KaidoPlan 提供标准 Agent Skill 和 stdio MCP 配置。插件包放在 `claud
 
 ## 安装
 
-先在受支持的设备上安装 KaidoPlan Pro。macOS 上的 Homebrew 软件包提供 `kaidoplan` 和 `kaidoplan-mcp`，宿主进程需要能从 PATH 找到它们。
+先在受支持的 Mac 上安装 KaidoPlan。**只读 CLI 和 MCP 访问免费**；AI 回写及其他 Pro 功能需要 KaidoPlan Pro。Homebrew cask 会安装应用，并提供 `kaidoplan` 和 `kaidoplan-mcp`，宿主进程需要能从 PATH 找到它们。
 
 ```sh
-brew install cygnusyang/kaidoplan/kaidoplan-cli
+brew install --cask cygnusyang/kaido/kaidoplan
 ```
 
 也可在 KaidoPlan 主工程源码目录运行 `swift build -c release`，使用 `.build/release/KaidoPlanCLI` 和 `.build/release/KaidoPlanMCP` 的绝对路径。Claude Code 启动脚本支持 `KAIDOPLAN_CLI_BIN` 和 `KAIDOPLAN_MCP_BIN`。
@@ -107,15 +107,15 @@ codebuddy mcp add --scope user kaidoplan -- kaidoplan-mcp
 |---|---|---|
 | `command not found` / 找不到 KaidoPlanMCP | 未构建或路径写错 | `swift build -c release`，配置里用绝对路径 |
 | MCP 连上但工具报「未打开项目」 | 工具不会读环境变量，需显式路径 | 先 `project_open`，或在规则文件里写死路径 |
-| `kaidoplan-mcp: KaidoPlanMCP not found` | 仓库里没有构建产物，`PATH` 上也没有 `kaidoplan-mcp` | `brew install cygnusyang/kaidoplan/kaidoplan-cli`，或构建，或设 `KAIDOPLAN_MCP_BIN` |
+| `kaidoplan-mcp: KaidoPlanMCP not found` | 仓库里没有构建产物，`PATH` 上也没有 `kaidoplan-mcp` | `brew install --cask cygnusyang/kaido/kaidoplan`，或构建，或设 `KAIDOPLAN_MCP_BIN` |
 | Claude Code 任务完成但没回写 | 标题不唯一 / 缺 `KAIDOPLAN_PROJECT` / 找不到 CLI | 看 stderr 的 `kaidoplan-hook:` 行；设 `KAIDOPLAN_CLI_BIN` |
 | 应用与 AI 同时改同一个 `.kaido` | 无自动合并 | 应用会提示重新载入；回写期间关应用 |
 | 排期日期差一天 | 输出是 UTC，应用显示本地 | 以应用或 `--json` 的本地日期为准 |
-| CLI/MCP 提示「需要 KaidoPlan Pro」（退出码 3） | 没有 license 文件或订阅 | 激活 license 或订阅；见 https://kaidoplan.cygnusyang.top/#pricing |
+| CLI/MCP 写入操作提示「需要 KaidoPlan Pro」（退出码 3） | 回写需要 Pro | 升级或激活许可证；见 https://kaidoplan.cygnusyang.top/#pricing。只读命令不需要 Pro。 |
 
 
 ## 协议
 
 本仓库内容（插件 manifest、MCP 配置、hook 脚本、斜杠命令、包装脚本）以 [MIT 协议](LICENSE) 开源——欢迎 fork、修改、发布你自己的版本；改进欢迎在本仓提 PR。
 
-它调度的 KaidoPlan 应用与 CLI 二进制仍是专有软件，需要有效的 license 或订阅。
+KaidoPlan 应用与本插件分别分发。只读 CLI/MCP 访问免费；回写及其他 Pro 功能需要有效的 KaidoPlan Pro 许可证或订阅。
