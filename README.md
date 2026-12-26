@@ -8,7 +8,7 @@ KaidoPlan packages a standard Agent Skill and a stdio MCP server definition. The
 
 ## Install
 
-Install KaidoPlan Pro on a supported machine. The macOS Homebrew package provides both `kaidoplan` and `kaidoplan-mcp`. Make sure the host process can find the binaries on its PATH.
+Install KaidoPlan on a supported Mac. **Read-only CLI and MCP access is free**; AI write-back and other Pro features require KaidoPlan Pro. The Homebrew cask installs the app and provides both `kaidoplan` and `kaidoplan-mcp`. Make sure the host process can find the binaries on its PATH.
 
 ```sh
 brew install --cask cygnusyang/kaido/kaidoplan
@@ -113,11 +113,11 @@ Connect leaves only, in the form `predecessorID:type[:lag]`:
 | A Claude Code task completed but nothing was written back | Title not unique / `KAIDOPLAN_PROJECT` missing / CLI not found | Read the `kaidoplan-hook:` lines on stderr; set `KAIDOPLAN_CLI_BIN` |
 | App and AI editing the same `.kaido` | No automatic merge | The app offers to reload; close the app during write-back |
 | Scheduled dates off by one day | Output is UTC, the app shows local time | Trust the app or the local dates in `--json` |
-| CLI/MCP says "requires KaidoPlan Pro" (exit code 3) | No license file or subscription | Activate a license or subscribe; see https://kaidoplan.cygnusyang.top/#pricing |
+| A CLI/MCP write operation says "requires KaidoPlan Pro" (exit code 3) | Write-back requires Pro | Upgrade or activate a license; see https://kaidoplan.cygnusyang.top/#pricing. Read-only commands do not require Pro. |
 
 
 ## License
 
 This repository (plugin manifest, MCP configuration, hook scripts, slash commands, wrapper scripts) is released under the [MIT License](LICENSE) — fork it, tweak it, ship your own flavor; improvements welcome via PR in this repo.
 
-The KaidoPlan application and CLI binaries it orchestrates remain proprietary and require a valid license or subscription.
+The KaidoPlan application is distributed separately from this plugin. Read-only CLI/MCP access is free; a valid KaidoPlan Pro license or subscription is required for write-back and other Pro features.
